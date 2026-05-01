@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Calculateur de Prix de Vente Professionnel</title>
+
+        <!-- Google Fonts: Poppins -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- ===== HEADER ===== -->
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="header-logo">
+                    <div class="logo-icon">
+                        <svg
+                            viewBox="0 0 64 64"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <circle
+                                cx="32"
+                                cy="32"
+                                r="30"
+                                fill="url(#logoGrad)"
+                            />
+                            <path
+                                d="M20 20 L44 20 L44 38 Q44 44 32 48 Q20 44 20 38 Z"
+                                fill="rgba(255,255,255,0.12)"
+                                stroke="rgba(255,255,255,0.35)"
+                                stroke-width="1"
+                            />
+                            <text
+                                x="32"
+                                y="37"
+                                text-anchor="middle"
+                                font-size="14"
+                                font-family="Arial"
+                                fill="white"
+                                font-weight="bold"
+                            >
+                                DA
+                            </text>
+                            <path
+                                d="M22 46 Q32 50 42 46"
+                                stroke="#d4af37"
+                                stroke-width="2"
+                                fill="none"
+                                stroke-linecap="round"
+                            />
+                            <defs>
+                                <linearGradient
+                                    id="logoGrad"
+                                    x1="0"
+                                    y1="0"
+                                    x2="64"
+                                    y2="64"
+                                >
+                                    <stop offset="0%" stop-color="#22a05a" />
+                                    <stop offset="100%" stop-color="#1a6b3c" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="header-text">
+                        <h1 class="app-title">Calculateur de Prix de Vente</h1>
+                        <p class="app-subtitle">
+                            Calculez le prix de vente idéal de vos produits avec
+                            précision
+                        </p>
+                    </div>
+                </div>
+                <div class="header-badge">
+                    <span class="badge-dot"></span>
+                    <span>v2.0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-container">
+            <!-- ===== CALCULATOR FORM CARD ===== -->
+            <section class="card form-card" aria-label="Formulaire de calcul">
+                <div class="card-header">
+                    <span class="card-icon">🧮</span>
+                    <h2 class="card-title">Données du calcul</h2>
+                </div>
+
+                <form id="calculatorForm" novalidate>
+                    <!-- Currency Selector -->
+                    <div class="form-group">
+                        <label class="form-label" for="currencySelect">
+                            <span class="label-icon">💱</span>
+                            Devise
+                        </label>
+                        <div class="select-wrapper">
+                            <select
+                                id="currencySelect"
+                                class="form-select"
+                                aria-label="Choisir la devise"
+                            >
+                                <option value="DZD">
+                                    🇩🇿 Dinar algérien — DZD
+                                </option>
+                                <option value="MAD">
+                                    🇲🇦 Dirham marocain — MAD
+                                </option>
+                                <option value="EUR">🇪🇺 Euro — EUR</option>
+                                <option value="USD">
+                                    🇺🇸 Dollar américain — USD
+                                </option>
+                            </select>
+                            <span class="select-arrow">&#9660;</span>
+                        </div>
+                    </div>
+
+                    <!-- Purchase Price -->
+                    <div class="form-group">
+                        <label class="form-label" for="purchasePrice">
+                            <span class="label-icon">🛒</span>
+                            Prix d'achat
+                        </label>
+                        <div class="input-wrapper">
+                            <input
+                                type="text"
+                                id="purchasePrice"
+                                class="form-input"
+                                placeholder="Saisir le prix d'achat..."
+                                inputmode="decimal"
+                                autocomplete="off"
+                                aria-required="true"
+                            />
+                            <span
+                                class="input-currency-badge"
+                                id="purchaseCurrencyBadge"
+                                >DA</span
+                            >
+                        </div>
+                        <span
+                            class="field-error"
+                            id="purchasePriceError"
+                            role="alert"
+                            aria-live="polite"
+                        ></span>
+                    </div>
+
+                    <!-- Additional Charges (Collapsible) -->
+                    <div class="collapsible-section" id="chargesSection">
+                        <button
+                            type="button"
+                            class="collapsible-toggle"
+                            id="chargesToggle"
+                            aria-expanded="false"
+                            aria-controls="chargesContent"
+                        >
+                            <span class="toggle-icon">📦</span>
+                            <span class="toggle-text"
+                                >Charges supplémentaires</span
+                            >
+                            <span
+                                class="toggle-count"
+                                id="chargesCount"
+                                aria-label="Nombre de charges actives"
+                            ></span>
+                            <span class="toggle-arrow" aria-hidden="true"
+                                >▼</span
+                            >
+                        </button>
+
+                        <div
+                            class="collapsible-content"
+                            id="chargesContent"
+                            hidden
+                        >
+                            <div class="charges-grid" id="defaultCharges">
+                                <!-- Transport -->
+                                <div class="charge-item">
+                                    <label
+                                        class="charge-label"
+                                        for="chargeTransport"
+                                    >
+                                        🚚 Transport & Livraison
+                                    </label>
+                                    <div class="input-wrapper">
+                                        <input
+                                            type="text"
+                                            id="chargeTransport"
+                                            class="form-input charge-input"
+                                            placeholder="0"
+                                            inputmode="decimal"
+                                            autocomplete="off"
+                                            data-charge-name="Transport"
+                                        />
+                                        <span
+                                            class="input-currency-badge charge-currency-badge"
+                                            >DA</span
+                                        >
+                                    </div>
+                                </div>
+
+                                <!-- Packaging -->
+                                <div class="charge-item">
+                                    <label
+                                        class="charge-label"
+                                        for="chargePackaging"
+                                    >
+                                        📦 Emballage
+                                    </label>
+                                    <div class="input-wrapper">
+                                        <input
+                                            type="text"
+                                            id="chargePackaging"
+                                            class="form-input charge-input"
+                                            placeholder="0"
+                                            inputmode="decimal"
+                                            autocomplete="off"
+                                            data-charge-name="Emballage"
+                                        />
+                                        <span
+                                            class="input-currency-badge charge-currency-badge"
+                                            >DA</span
+                                        >
+                                    </div>
+                                </div>
+
+                                <!-- Taxes -->
+                                <div class="charge-item">
+                                    <label
+                                        class="charge-label"
+                                        for="chargeTaxes"
+                                    >
+                                        🏛️ Taxes & Frais
+                                    </label>
+                                    <div class="input-wrapper">
+                                        <input
+                                            type="text"
+                                            id="chargeTaxes"
+                                            class="form-input charge-input"
+                                            placeholder="0"
+                                            inputmode="decimal"
+                                            autocomplete="off"
+                                            data-charge-name="Taxes"
+                                        />
+                                        <span
+                                            class="input-currency-badge charge-currency-badge"
+                                            >DA</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.charges-grid -->
+
+                            <!-- Dynamic Extra Charges Container -->
+                            <div
+                                id="extraChargesContainer"
+                                class="extra-charges-container"
+                                role="list"
+                                aria-label="Charges personnalisées supplémentaires"
+                            ></div>
+
+                            <div class="add-charge-wrapper">
+                                <button
+                                    type="button"
+                                    class="btn btn-add-charge"
+                                    id="addChargeBtn"
+                                    aria-label="Ajouter une autre charge"
+                                >
+                                    <span aria-hidden="true">＋</span> Ajouter
+                                    une charge
+                                </button>
+                            </div>
+                        </div>
+                        <!-- /.collapsible-content -->
+                    </div>
+                    <!-- /.collapsible-section -->
+
+                    <!-- Margin Type -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">📊</span>
+                            Type de marge bénéficiaire
+                        </label>
+                        <div
+                            class="radio-group"
+                            role="radiogroup"
+                            aria-label="Type de marge bénéficiaire"
+                        >
+                            <label class="radio-card" for="marginPercent">
+                                <input
+                                    type="radio"
+                                    id="marginPercent"
+                                    name="marginType"
+                                    value="percent"
+                                    checked
+                                />
+                                <span
+                                    class="radio-visual"
+                                    aria-hidden="true"
+                                ></span>
+                                <span class="radio-content">
+                                    <span class="radio-icon">%</span>
+                                    <span class="radio-label">Pourcentage</span>
+                                </span>
+                            </label>
+                            <label class="radio-card" for="marginFixed">
+                                <input
+                                    type="radio"
+                                    id="marginFixed"
+                                    name="marginType"
+                                    value="fixed"
+                                />
+                                <span
+                                    class="radio-visual"
+                                    aria-hidden="true"
+                                ></span>
+                                <span class="radio-content">
+                                    <span class="radio-icon">🔢</span>
+                                    <span class="radio-label"
+                                        >Montant fixe</span
+                                    >
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Margin Value -->
+                    <div class="form-group">
+                        <label class="form-label" for="marginValue">
+                            <span class="label-icon">💹</span>
+                            <span id="marginLabel">Valeur de la marge (%)</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input
+                                type="text"
+                                id="marginValue"
+                                class="form-input"
+                                placeholder="Ex : 25 (taux en %)"
+                                inputmode="decimal"
+                                autocomplete="off"
+                                aria-required="true"
+                            />
+                            <span class="input-currency-badge" id="marginBadge"
+                                >%</span
+                            >
+                        </div>
+                        <span
+                            class="field-error"
+                            id="marginValueError"
+                            role="alert"
+                            aria-live="polite"
+                        ></span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="calculateBtn"
+                        >
+                            <span
+                                class="btn-spinner"
+                                id="btnSpinner"
+                                aria-hidden="true"
+                            ></span>
+                            <span class="btn-text" id="btnText">
+                                <span aria-hidden="true">⚡</span> Calculer le
+                                prix
+                            </span>
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            id="resetBtn"
+                        >
+                            <span aria-hidden="true">↺</span> Réinitialiser
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ===== RESULTS SECTION ===== -->
+            <section
+                class="results-section"
+                id="resultsSection"
+                aria-live="polite"
+                aria-label="Résultats du calcul"
+                hidden
+            >
+                <div class="results-header">
+                    <span class="results-icon" aria-hidden="true">✅</span>
+                    <h2 class="results-title">Résultats du calcul</h2>
+                    <div class="results-currency-tag" id="resultsCurrencyTag">
+                        DZD 🇩🇿
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Total Cost -->
+                    <div class="result-card" id="cardTotalCost">
+                        <div class="result-card-icon" aria-hidden="true">
+                            🧾
+                        </div>
+                        <div class="result-card-label">Coût total</div>
+                        <div class="result-card-value" id="resultTotalCost">
+                            —
+                        </div>
+                        <div class="result-card-sub" id="subTotalCost"></div>
+                    </div>
+
+                    <!-- Margin -->
+                    <div class="result-card" id="cardMargin">
+                        <div class="result-card-icon" aria-hidden="true">
+                            📈
+                        </div>
+                        <div class="result-card-label">Marge bénéficiaire</div>
+                        <div class="result-card-value" id="resultMargin">—</div>
+                        <div class="result-card-sub" id="subMargin"></div>
+                    </div>
+
+                    <!-- Selling Price (featured) -->
+                    <div
+                        class="result-card result-card--featured"
+                        id="cardSellingPrice"
+                    >
+                        <div class="result-card-icon" aria-hidden="true">
+                            🏷️
+                        </div>
+                        <div class="result-card-label">Prix de vente final</div>
+                        <div
+                            class="result-card-value result-card-value--big"
+                            id="resultSellingPrice"
+                        >
+                            —
+                        </div>
+                        <div class="result-card-sub" id="subSellingPrice">
+                            Prix recommandé pour la vente
+                        </div>
+                    </div>
+
+                    <!-- Net Profit -->
+                    <div class="result-card" id="cardNetProfit">
+                        <div class="result-card-icon" aria-hidden="true">
+                            💰
+                        </div>
+                        <div class="result-card-label">Bénéfice net</div>
+                        <div class="result-card-value" id="resultNetProfit">
+                            —
+                        </div>
+                        <div class="result-card-sub" id="subNetProfit"></div>
+                    </div>
+                </div>
+                <!-- /.results-grid -->
+            </section>
+            <!-- /#resultsSection -->
+
+            <!-- ===== HISTORY SECTION ===== -->
+            <section
+                class="card history-card"
+                aria-label="Historique des calculs"
+            >
+                <div class="card-header">
+                    <span class="card-icon">🕒</span>
+                    <h2 class="card-title">Historique des calculs</h2>
+                    <button
+                        type="button"
+                        class="btn btn-danger-outline"
+                        id="clearHistoryBtn"
+                        aria-label="Effacer l'historique des calculs"
+                    >
+                        <span aria-hidden="true">🗑️</span> Effacer
+                    </button>
+                </div>
+
+                <div
+                    class="table-wrapper"
+                    role="region"
+                    aria-label="Tableau de l'historique"
+                    tabindex="0"
+                >
+                    <table class="history-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">Date &amp; Heure</th>
+                                <th scope="col">Prix d'achat</th>
+                                <th scope="col">Coût total</th>
+                                <th scope="col">Prix de vente</th>
+                                <th scope="col">Bénéfice net</th>
+                                <th scope="col">Devise</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <!-- Rempli dynamiquement par JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="history-empty" id="historyEmpty" aria-live="polite">
+                    <span class="empty-icon" aria-hidden="true">📭</span>
+                    <p>Aucun calcul effectué pour l'instant.</p>
+                    <p class="empty-hint">
+                        Saisissez vos données et cliquez sur «&nbsp;Calculer le
+                        prix&nbsp;» pour sauvegarder vos résultats ici.
+                    </p>
+                </div>
+            </section>
+            <!-- /.history-card -->
+        </main>
+        <!-- /.main-container -->
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="app-footer">
+            <!-- ── DEVELOPER SECTION ── -->
+            <div class="dev-section">
+                <div class="dev-inner">
+                    <!-- Branding -->
+                    <div class="dev-branding">
+                        <div class="dev-logo-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
+                        </div>
+                        <div class="dev-text">
+                            <p class="dev-label">Développé par</p>
+                            <p class="dev-name">iSpace Développeur</p>
+                            <p class="dev-author">Hamza Amirni</p>
+                        </div>
+                        <a
+                            href="https://hamzaamirni.netlify.app"
+                            target="_blank"
+                            rel="noopener"
+                            class="dev-portfolio-btn"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+                                />
+                            </svg>
+                            Portfolio
+                        </a>
+                    </div>
+
+                    <!-- Social links grid -->
+                    <div class="dev-links">
+                        <!-- Réseaux sociaux -->
+                        <div class="dev-category">
+                            <p class="dev-category-title">📱 Réseaux sociaux</p>
+                            <div class="social-row">
+                                <a
+                                    href="https://whatsapp.com/channel/0029ValXRoHCnA7yKopcrn1p"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-wa"
+                                    title="Canal WhatsApp"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                                        />
+                                    </svg>
+                                    Canal WA
+                                </a>
+                                <a
+                                    href="https://chat.whatsapp.com/DDb3fGPuZPB1flLc1BV9gJ"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-wa-group"
+                                    title="Groupe WhatsApp"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                                        />
+                                    </svg>
+                                    Groupe WA
+                                </a>
+                                <a
+                                    href="https://instagram.com/hamza_amirni_01"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-ig"
+                                    title="Instagram"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                                        />
+                                    </svg>
+                                    @hamza_01
+                                </a>
+                                <a
+                                    href="https://instagram.com/hamza_amirni_02"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-ig"
+                                    title="Instagram 2"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                                        />
+                                    </svg>
+                                    @hamza_02
+                                </a>
+                                <a
+                                    href="https://www.instagram.com/channel/AbbqrMVbExH_EZLD/"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-ig-ch"
+                                    title="Canal Instagram"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                                        />
+                                    </svg>
+                                    Canal IG
+                                </a>
+                                <a
+                                    href="https://www.facebook.com/6kqzuj3y4e"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-fb"
+                                    title="Facebook"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                                        />
+                                    </svg>
+                                    Facebook
+                                </a>
+                                <a
+                                    href="https://www.facebook.com/profile.php?id=61564527797752"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-fb-page"
+                                    title="Page Facebook"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                                        />
+                                    </svg>
+                                    Page FB
+                                </a>
+                                <a
+                                    href="https://www.youtube.com/@Hamzaamirni01"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-yt"
+                                    title="YouTube"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                                        />
+                                    </svg>
+                                    YouTube
+                                </a>
+                                <a
+                                    href="https://t.me/hamzaamirni"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-tg"
+                                    title="Telegram"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                                        />
+                                    </svg>
+                                    Telegram
+                                </a>
+                                <a
+                                    href="https://www.tiktok.com/@hamzaamirni"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-tk"
+                                    title="TikTok"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+                                        />
+                                    </svg>
+                                    TikTok
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Bots -->
+                        <div class="dev-category">
+                            <p class="dev-category-title">
+                                🤖 Bots intelligents
+                            </p>
+                            <div class="social-row">
+                                <a
+                                    href="https://www.facebook.com/profile.php?id=61578860781418"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-fb-bot"
+                                    title="Bot Messenger"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M12 0C5.374 0 0 4.975 0 11.111c0 3.497 1.745 6.616 4.472 8.652V24l4.086-2.242c1.09.301 2.246.464 3.442.464 6.626 0 12-4.974 12-11.111C24 4.975 18.626 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.26L19.752 8l-6.561 6.963z"
+                                        />
+                                    </svg>
+                                    Bot Messenger
+                                </a>
+                                <a
+                                    href="https://t.me/hamzaamirni4BOT"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-tg-bot"
+                                    title="Bot Telegram"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                                        />
+                                    </svg>
+                                    Bot Telegram
+                                    <span class="bot-badge">BOT</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Liens Pro -->
+                        <div class="dev-category">
+                            <p class="dev-category-title">
+                                🔗 Liens professionnels
+                            </p>
+                            <div class="social-row">
+                                <a
+                                    href="https://hamzaamirni.netlify.app"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-portfolio"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+                                        />
+                                    </svg>
+                                    Portfolio
+                                </a>
+                                <a
+                                    href="https://github.com/HamzabAmirni1/tas3ira"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="soc-btn soc-github"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                                        />
+                                    </svg>
+                                    GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.dev-links -->
+                </div>
+                <!-- /.dev-inner -->
+            </div>
+            <!-- /.dev-section -->
+
+            <!-- ── COPYRIGHT ── -->
+            <div class="footer-inner">
+                <p class="footer-copy">
+                    &copy; <span id="footerYear"></span> Calculateur de Prix de
+                    Vente Professionnel
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    Tous droits réservés
+                </p>
+                <p class="footer-note">
+                    Conçu avec <span aria-label="amour">❤️</span> pour les
+                    commerçants et entrepreneurs
+                </p>
+            </div>
+        </footer>
+
+        <script src="app.js"></script>
+    </body>
+</html>
